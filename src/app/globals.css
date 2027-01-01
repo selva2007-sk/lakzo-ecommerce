@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --lakzo-bg: #ffffff;
+  --lakzo-fg: #000000;
+  --lakzo-muted: #666666;
+  --lakzo-track: #e5e5e5;
+  color-scheme: light only;
+}
+
+@theme inline {
+  --color-background: var(--lakzo-bg);
+  --color-foreground: var(--lakzo-fg);
+  --color-muted: var(--lakzo-muted);
+  --font-sans:
+    "Helvetica Neue", "Neue Haas Grotesk", "SF Pro Display", "Segoe UI",
+    "Inter", Arial, sans-serif;
+}
+
+html,
+body {
+  background-color: #ffffff;
+  color: #000000;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@keyframes lakzo-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(35%) scaleX(0.55);
+  }
+  100% {
+    transform: translateX(130%) scaleX(0.35);
+  }
+}
+
+.lakzo-indeterminate-bar {
+  animation: lakzo-indeterminate 1.65s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lakzo-indeterminate-bar {
+    animation: none;
+    transform: translateX(0) scaleX(1);
+    width: 100%;
+  }
+}
